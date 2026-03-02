@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Endless Tic Tac Toe</title>
+    <meta name="description"
+        content="Endless Tic Tac Toe — first to 5 wins the match. Boards auto-reset every round." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Score bar -->
+    <header id="scorebar">
+        <div class="score-card" id="score-x">
+            <span class="player-label x-color">X</span>
+            <span class="win-count" id="wins-x">0</span>
+            <span class="player-name">Player 1</span>
+        </div>
+        <div id="match-info">
+            <span id="round-label">Round 1</span>
+            <span id="first-to">First to 5</span>
+        </div>
+        <div class="score-card" id="score-o">
+            <span class="player-label o-color">O</span>
+            <span class="win-count" id="wins-o">0</span>
+            <span class="player-name">Player 2</span>
+        </div>
+    </header>
+
+    <!-- Status message -->
+    <div id="status-bar">
+        <span id="status-text">Player 1's turn</span>
+    </div>
+
+    <!-- The 3×3 board -->
+    <main id="board" role="grid" aria-label="Tic Tac Toe board">
+        <div class="cell" id="c0" data-index="0" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c1" data-index="1" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c2" data-index="2" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c3" data-index="3" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c4" data-index="4" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c5" data-index="5" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c6" data-index="6" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c7" data-index="7" role="gridcell" tabindex="0"></div>
+        <div class="cell" id="c8" data-index="8" role="gridcell" tabindex="0"></div>
+    </main>
+
+    <!-- Win line overlay (SVG drawn by JS) -->
+    <svg id="win-line-svg" aria-hidden="true"></svg>
+
+    <!-- Match-winner modal -->
+    <div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-box">
+            <div id="modal-crown">👑</div>
+            <h2 id="modal-title">Player 1 Wins the Match!</h2>
+            <p id="modal-sub">5 rounds won</p>
+            <button id="modal-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

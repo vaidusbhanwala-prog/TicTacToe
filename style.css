@@ -1,0 +1,340 @@
+/* ============================================================
+   ENDLESS TIC TAC TOE — style.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap');
+
+/* ---------- Design Tokens ---------- */
+:root {
+  --bg:        #0b0b14;
+  --surface:   #13131f;
+  --border:    rgba(255,255,255,0.08);
+  --x:         #818cf8;   /* indigo */
+  --x-glow:    rgba(129,140,248,0.35);
+  --o:         #fb7185;   /* rose */
+  --o-glow:    rgba(251,113,133,0.35);
+  --text:      #e2e8f0;
+  --muted:     rgba(226,232,240,0.45);
+  --radius:    16px;
+  --cell-size: min(26vw, 160px);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  font-family: 'Outfit', system-ui, sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* subtle radial glow in background */
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(129,140,248,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(251,113,133,0.07) 0%, transparent 60%);
+}
+
+/* ============================================================
+   SCORE BAR
+   ============================================================ */
+#scorebar {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 10px;
+  gap: 8px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  min-width: 110px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Highlight active player's card */
+.score-card.active-x {
+  border-color: var(--x);
+  box-shadow: 0 0 20px var(--x-glow);
+}
+.score-card.active-o {
+  border-color: var(--o);
+  box-shadow: 0 0 20px var(--o-glow);
+}
+
+.player-label {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+.x-color { color: var(--x); text-shadow: 0 0 12px var(--x-glow); }
+.o-color { color: var(--o); text-shadow: 0 0 12px var(--o-glow); }
+
+.win-count {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.player-name {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#match-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#round-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#first-to {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+#status-bar {
+  margin: 6px 0 14px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#status-text {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.25s, opacity 0.25s;
+  opacity: 1;
+}
+
+/* ============================================================
+   BOARD
+   ============================================================ */
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell-size));
+  grid-template-rows:    repeat(3, var(--cell-size));
+  gap: 12px;
+  position: relative;  /* win line SVG is positioned over this */
+}
+
+.cell {
+  width:  var(--cell-size);
+  height: var(--cell-size);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--cell-size) * 0.52);
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s;
+  outline: none;
+}
+
+.cell:hover:not(.taken) {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.18);
+  transform: scale(1.04);
+}
+
+.cell:focus-visible:not(.taken) {
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+}
+
+/* Symbol appears with a pop-in animation */
+.cell.taken {
+  cursor: default;
+}
+
+.cell .symbol {
+  display: block;
+  animation: pop-in 0.22s cubic-bezier(0.175,0.885,0.32,1.275) both;
+  line-height: 1;
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* X cells */
+.cell.cell-x { border-color: rgba(129,140,248,0.3); background: rgba(129,140,248,0.06); }
+.cell.cell-x .symbol { color: var(--x); filter: drop-shadow(0 0 8px var(--x-glow)); }
+
+/* O cells */
+.cell.cell-o { border-color: rgba(251,113,133,0.3); background: rgba(251,113,133,0.06); }
+.cell.cell-o .symbol { color: var(--o); filter: drop-shadow(0 0 8px var(--o-glow)); }
+
+/* Winning cells pulse */
+.cell.winner {
+  animation: winner-pulse 0.8s ease-in-out infinite alternate;
+}
+@keyframes winner-pulse {
+  from { transform: scale(1);    filter: brightness(1); }
+  to   { transform: scale(1.06); filter: brightness(1.4); }
+}
+
+/* Board during "locked" state (round over) */
+#board.locked .cell:not(.winner) {
+  opacity: 0.35;
+}
+#board.locked .cell {
+  cursor: default;
+}
+
+/* ============================================================
+   WIN LINE SVG OVERLAY
+   ============================================================ */
+#win-line-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+#win-line-svg line {
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw-line 0.45s ease-out forwards;
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   MATCH-WINNER MODAL
+   ============================================================ */
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.80);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: opacity 0.35s ease;
+}
+
+#modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 52px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  animation: slide-up 0.4s cubic-bezier(0.175,0.885,0.32,1.275) both;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+#modal-crown {
+  font-size: 52px;
+  margin-bottom: 12px;
+  animation: bounce-crown 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes bounce-crown {
+  from { transform: translateY(0)   rotate(-5deg); }
+  to   { transform: translateY(-8px) rotate(5deg); }
+}
+
+#modal-title {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #818cf8, #fb7185);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#modal-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  letter-spacing: 0.08em;
+}
+
+#modal-btn {
+  padding: 13px 40px;
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(129,140,248,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#modal-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 40px rgba(129,140,248,0.6);
+}
+
+#modal-btn:active { transform: scale(0.97); }
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-height: 640px) {
+  :root { --cell-size: min(22vw, 120px); }
+  #scorebar { padding-top: 12px; }
+  .win-count { font-size: 28px; }
+  .player-label { font-size: 22px; }
+}
